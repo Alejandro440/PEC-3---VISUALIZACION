@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>El espejismo de la reserva confirmada · PEC3 Visualización</title>
+  <meta name="description" content="Análisis visual de las cancelaciones en el dataset hotel_bookings. PEC3 Visualización de Datos UOC." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Source+Serif+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <script src="data/bundle.js"></script>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="cover">
+  <div class="container">
+    <div class="eyebrow">PEC3 · Visualización de Datos · UOC</div>
+    <h1>El espejismo de la reserva confirmada</h1>
+    <p class="subtitle">Cuatro de cada diez reservas en dos hoteles portugueses nunca se convirtieron en una estancia real. Los datos explican por qué.</p>
+    <div class="hero-figure">
+      <div class="number" id="heroNumber">37,5%</div>
+      <p class="caption">de las reservas registradas en el periodo se cancelaron antes de llegar al check-in.</p>
+    </div>
+    <div class="scroll-cue">↓ Hacer scroll para empezar</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="scene" data-scene="dataset">
+    <div class="container">
+      <div class="eyebrow">Escena 1 · El dataset</div>
+      <h2>De qué hablan exactamente estos datos</h2>
+      <p class="lede accent">Más de cien mil reservas en dos hoteles portugueses entre julio de 2015 y agosto de 2017. Un Resort en el Algarve y un City Hotel en Lisboa. Clientes de prácticamente todo el mundo.</p>
+      <div class="kpi-row">
+        <div class="kpi"><div class="value" id="kpiReservas">—</div><div class="label">Reservas</div></div>
+        <div class="kpi"><div class="value" id="kpiPaises">—</div><div class="label">Países de origen</div></div>
+        <div class="kpi"><div class="value">2</div><div class="label">Hoteles</div></div>
+        <div class="kpi"><div class="value" id="kpiPeriodo">—</div><div class="label">Periodo</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="overview">
+    <div class="container">
+      <div class="eyebrow">Escena 2 · El problema</div>
+      <h2>Cuando "reservar" no es comprometerse</h2>
+      <p class="lede">El <strong>37,5 %</strong> de las reservas se cancelan. En dos años eso son <strong id="totalCanc">44.010</strong> estancias bloqueadas que nunca llegaron a producirse, con un ingreso comprometido estimado de <strong id="ingresoPerd">16,7 M€</strong>.</p>
+      <div class="chart" id="chartDonut" style="height: 360px;"></div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="hotel">
+    <div class="container">
+      <div class="eyebrow">Escena 3 · Por tipo de hotel</div>
+      <h2>Lisboa y Algarve no son el mismo cliente</h2>
+      <p class="lede">El hotel urbano cancela una vez y media más que el resort. La diferencia no es marginal: <strong>42,2 %</strong> en el City Hotel frente al <strong>28,1 %</strong> del Resort.</p>
+      <div class="chart" id="chartHotel" style="height: 380px;"></div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="leadtime">
+    <div class="container">
+      <div class="eyebrow">Escena 4 · Antelación de la reserva</div>
+      <h2>Reservar antes no es reservar mejor</h2>
+      <p class="lede">Cuanta más antelación tiene la reserva, más probable es que se cancele. Las reservas hechas con más de seis meses de antelación se caen el <strong>57 %</strong> de las veces; las de última hora, solo el <strong>10 %</strong>.</p>
+      <div class="chart" id="chartLead" style="height: 420px;"></div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="deposit">
+    <div class="container">
+      <div class="eyebrow">Escena 5 · Política de depósito</div>
+      <h2>El depósito que casi nunca devuelve a nadie</h2>
+      <p class="lede">Sería razonable pensar que las reservas con depósito no reembolsable se cancelan menos. Ocurre lo contrario: el <strong>99,4 %</strong> se cancelan.</p>
+      <div class="chart" id="chartDeposit" style="height: 320px;"></div>
+      <div class="callout">Una hipótesis razonable, sin demostración formal con estos datos, es que la categoría <em>Non Refund</em> no actúa como compromiso del cliente, sino como cobertura del hotel: se asocia a perfiles que ya se sabe que tienen alta probabilidad de cancelar.</div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="segment">
+    <div class="container">
+      <div class="eyebrow">Escena 6 · Canal de venta</div>
+      <h2>El canal importa más que el destino</h2>
+      <p class="lede">Las reservas grupales se caen el <strong>61,7 %</strong> de las veces. Las directas, solo el <strong>15,4 %</strong>. Cuando cancelar es barato, se cancela.</p>
+      <div class="chart" id="chartSegment" style="height: 460px;"></div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="country">
+    <div class="container">
+      <div class="eyebrow">Escena 7 · Origen y reincidencia</div>
+      <h2>Quien canceló una vez, casi siempre vuelve a cancelar</h2>
+      <p class="lede">El <strong>40 %</strong> de las reservas viene de Portugal y concentra el <strong>62 %</strong> de las cancelaciones. Y quien ya canceló alguna vez, vuelve a cancelar el <strong>92 %</strong> de las veces.</p>
+      <div class="chart-pair">
+        <div class="chart" id="chartCountry" style="height: 460px;"></div>
+        <div class="chart" id="chartRepeat" style="height: 460px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="closing">
+    <div class="container">
+      <div class="eyebrow">Escena 8 · Conclusión</div>
+      <h2>Cómo se reconoce una reserva en riesgo</h2>
+      <p class="lede accent">Ninguna variable, por sí sola, predice una cancelación. Combinadas dejan un perfil bastante claro:</p>
+      <ul class="checklist">
+        <li><span class="marker">1</span><span class="text"><strong>Reservada con más de 90 días de antelación.</strong> El compromiso del cliente decae con el tiempo.</span></li>
+        <li><span class="marker">2</span><span class="text"><strong>A través de canales de grupo o agencias online.</strong> Cuando cancelar es barato, se cancela.</span></li>
+        <li><span class="marker">3</span><span class="text"><strong>Cliente residente en Portugal.</strong> El cliente local muestra patrones más flexibles.</span></li>
+        <li><span class="marker">4</span><span class="text"><strong>Con historial previo de cancelación.</strong> El comportamiento pasado es muy predictivo (92 %).</span></li>
+        <li><span class="marker">5</span><span class="text"><strong>Etiquetada como Non Refund.</strong> En este dataset, esa etiqueta es una bandera roja, no una garantía.</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="credits">
+  <div class="container">
+    <h3>Metodología y créditos</h3>
+    <p><strong>Visualización:</strong> PEC3 — Visualización de Datos, Máster Universitario en Ciencia de Datos (UOC, 2025).</p>
+    <p><strong>Datos:</strong> <em>Hotel booking demand datasets</em>. Antonio, Almeida y Nunes (2019).</p>
+    <p><strong>Análisis:</strong> Python (pandas, matplotlib, seaborn) sobre 117.398 reservas tras la limpieza documentada.</p>
+    <p><strong>Visualización web:</strong> HTML + CSS + Plotly.js 2.35 (CDN). Tipografías Inter y Source Serif Pro.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>
